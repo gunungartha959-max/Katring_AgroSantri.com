@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agrosantri - Katering Pekerja IKN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    background: #fffdf8;
+    background-image: radial-gradient(circle at top right, #fdf6e3 0%, #fffdf8 45%);
+    color: #3a1420;
+    padding-bottom: 40px;
+  }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 0 14px; }
+
+  .header { text-align: center; padding: 26px 0 16px; }
+  .header .kicker { letter-spacing: 4px; font-size: 11px; color: #a8842f; font-weight: 700; text-transform: uppercase; }
+  .header h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 34px; margin: 8px 0 2px; color: #5c0f1e; letter-spacing: 2px; font-weight: 800;
+    text-shadow: 0 1px 0 #fff, 0 2px 4px rgba(212,175,55,0.25);
+  }
+  .header .tagline { font-size: 12.5px; color: #7a5c3e; font-style: italic; margin: 0; }
+  .divider {
+    height: 3px; width: 100px; margin: 12px auto 0; border-radius: 2px;
+    background: linear-gradient(90deg, transparent, #d4af37, transparent);
+  }
+
+  .tabs {
+    display: flex; background: #fff; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 4px 16px rgba(92,15,30,0.12); margin: 16px 0;
+    position: sticky; top: 8px; z-index: 10;
+    border: 1px solid #f0dfa8;
+  }
+  .tab {
+    flex: 1; text-align: center; padding: 12px 4px; font-size: 12px; font-weight: 700;
+    color: #a8842f; cursor: pointer; border-bottom: 3px solid transparent; letter-spacing: 0.3px;
+  }
+  .tab.active { color: #5c0f1e; border-bottom-color: #d4af37; background: #fdf8ee; }
+  .view { display: none; }
+  .view.active { display: block; }
+
+  .narrative {
+    background: #fdf6e3; border: 1.5px solid #d4af37; border-radius: 12px;
+    padding: 16px 18px; margin: 14px 0; font-size: 13px; line-height: 1.6; color: #4a1420;
+  }
+  .narrative p { margin: 0 0 8px; }
+  .narrative .quote { text-align: center; font-weight: 700; font-style: italic; color: #5c0f1e; margin-top: 8px; font-size: 13px; }
+
+  .benefits { display: flex; gap: 8px; margin: 14px 0; }
+  .benefit { flex: 1; background: #fff; border: 1px solid #e0d8c8; border-radius: 10px; padding: 10px 8px; font-size: 11px; text-align: center; color: #444; }
+  .benefit .icon { font-size: 18px; margin-bottom: 4px; }
+  .benefit b { display: block; color: #5c0f1e; font-size: 11.5px; margin-bottom: 2px; }
+
+  .compare { display: flex; gap: 12px; margin: 16px 0; }
+  .card { flex: 1; border-radius: 14px; padding: 16px 12px; text-align: center; }
+  .card.old { background: #f4e9e2; border: 2px solid #d8b9a5; }
+  .card.new { background: #fbf1dd; border: 2px solid #d4af37; box-shadow: 0 4px 14px rgba(212,175,55,0.25); }
+  .card .label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; margin-bottom: 4px; }
+  .card.old .label { color: #9c5b3c; }
+  .card.new .label { color: #7a1428; }
+  .card .price { font-size: 24px; font-weight: 800; margin: 4px 0 2px; }
+  .card.old .price { color: #9c3d3d; }
+  .card.new .price { color: #7a1428; }
+  .card .unit { font-size: 10.5px; color: #666; }
+
+  .savings-box {
+    background: linear-gradient(135deg, #7a1428, #5c0f1e); color: #fdf1cc; text-align: center;
+    padding: 16px; border-radius: 12px; margin: 14px 0; border: 1px solid #d4af37;
+    box-shadow: 0 4px 14px rgba(92,15,30,0.25);
+  }
+  .savings-box .big { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 800; margin: 3px 0; color: #f0dfa8; }
+  .savings-box .small { font-size: 11px; opacity: 0.9; }
+
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 12px; }
+  th, td { padding: 8px 6px; text-align: center; border-bottom: 1px solid #e3d9c8; }
+  th { background: linear-gradient(135deg, #5c0f1e, #7a1428); color: #f0dfa8; font-weight: 700; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.5px; }
+  tr:nth-child(even) td { background: #fdf8ee; }
+
+  .cta-daftar {
+    display: block; text-align: center; text-decoration: none; margin: 16px 0;
+    padding: 14px; border-radius: 12px; color: #fff; font-weight: 700; font-size: 14.5px;
+    background: linear-gradient(135deg, #7a1428, #5c0f1e); border: 1px solid #d4af37;
+    box-shadow: 0 3px 10px rgba(122,20,40,0.3);
+  }
+
+  .section { background: #fff; border: 1px solid #f0dfa8; border-radius: 14px; padding: 16px 14px; margin-bottom: 14px; box-shadow: 0 3px 12px rgba(92,15,30,0.07); }
+  .section h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 15px; color: #5c0f1e; margin: 0 0 12px; border-left: 4px solid #d4af37; padding-left: 9px; font-weight: 700; }
+  label { display: block; font-size: 12.5px; font-weight: 600; margin: 10px 0 4px; color: #333; }
+  input[type=text], input[type=tel], input[type=number], select {
+    width: 100%; padding: 9px 11px; border: 1.5px solid #ddd; border-radius: 8px; font-size: 13.5px; background: #fdfdfd;
+  }
+  input:focus, select:focus { outline: none; border-color: #d4af37; }
+
+  .pkg-option { display: flex; align-items: center; justify-content: space-between; border: 1.5px solid #e0d8c8; border-radius: 10px; padding: 11px 12px; margin-bottom: 8px; cursor: pointer; }
+  .pkg-option.selected { border-color: #7a1428; background: #fdf6e3; }
+  .pkg-option input { width: auto; margin-right: 9px; }
+  .pkg-left { display: flex; align-items: center; }
+  .pkg-name { font-weight: 700; font-size: 13.5px; color: #5c0f1e; }
+  .pkg-sub { font-size: 11px; color: #777; margin-top: 1px; }
+  .pkg-price { font-weight: 800; font-size: 14px; color: #7a1428; }
+
+  .note-box { background: #f4e9e2; border: 1px dashed #d4af37; border-radius: 10px; padding: 11px 13px; font-size: 11.5px; color: #5a4530; margin-bottom: 14px; line-height: 1.5; }
+
+  button.submit-btn {
+    width: 100%; padding: 13px; color: #fff; border: 1px solid #d4af37; border-radius: 10px;
+    font-size: 14.5px; font-weight: 700; cursor: pointer; letter-spacing: 0.3px;
+    background: linear-gradient(135deg, #7a1428, #5c0f1e);
+    box-shadow: 0 3px 10px rgba(122,20,40,0.3);
+  }
+  button.submit-btn:active { background: #5c0f1e; }
+  .error { color: #b03030; font-size: 11.5px; margin-top: 6px; display: none; }
+
+  .search-box { width: 100%; padding: 10px 12px; border: 1.5px solid #ddd; border-radius: 8px; font-size: 13.5px; margin-bottom: 12px; }
+  .member-card {
+    background: #fff; border: 1px solid #f0dfa8; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px;
+    box-shadow: 0 2px 8px rgba(92,15,30,0.05);
+  }
+  .member-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .member-name { font-weight: 700; font-size: 14px; color: #5c0f1e; }
+  .member-sub { font-size: 11px; color: #888; margin-top: 1px; }
+  .member-balance { text-align: right; }
+  .member-balance .saldo { font-weight: 800; font-size: 15px; color: #7a1428; }
+  .member-balance .porsi { font-size: 10.5px; color: #888; }
+  .member-balance .saldo.low { color: #b03030; }
+  .member-actions { display: flex; gap: 8px; margin-top: 10px; }
+  .btn-makan { flex: 1; padding: 8px; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .btn-pagi { background: #f0d9a0; color: #6b4e0a; }
+  .btn-sore { background: #c9dff0; color: #0a3d6b; }
+  .btn-hapus { background: #f4e2e2; color: #9c3d3d; }
+  .btn-makan:disabled { background: #eee; color: #aaa; cursor: not-allowed; }
+  .history-toggle { font-size: 11px; color: #7a1428; margin-top: 8px; cursor: pointer; text-decoration: underline; display: inline-block; }
+  .history-list { font-size: 11px; color: #666; margin-top: 6px; display: none; border-top: 1px dashed #ddd; padding-top: 6px; }
+  .history-list.show { display: block; }
+  .empty-state { text-align: center; color: #999; font-size: 13px; padding: 30px 10px; }
+  .summary-bar { display: flex; gap: 8px; margin-bottom: 14px; }
+  .summary-box { flex: 1; background: #fff; border: 1px solid #f0dfa8; border-radius: 10px; padding: 10px; text-align: center; box-shadow: 0 2px 8px rgba(92,15,30,0.06); }
+  .summary-box .num { font-size: 18px; font-weight: 800; color: #5c0f1e; }
+  .summary-box .lbl { font-size: 10px; color: #888; }
+  .reset-btn { width: 100%; padding: 10px; background: #fff; border: 1.5px solid #d8b9a5; color: #9c3d3d; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; margin-top: 10px; }
+  .toggle-form-btn { width: 100%; padding: 11px; background: #fdf6e3; border: 1.5px dashed #d4af37; color: #7a1428; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; margin-bottom: 14px; }
+  .agent-card { background: #fff; border: 1px solid #f0dfa8; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(92,15,30,0.05); }
+  .agent-name { font-weight: 700; font-size: 14px; color: #5c0f1e; }
+  .agent-sub { font-size: 11px; color: #888; margin-top: 1px; }
+  .agent-stats { display: flex; gap: 8px; margin-top: 8px; }
+  .agent-stat { flex: 1; background: #fdf6e3; border-radius: 8px; padding: 6px; text-align: center; }
+  .agent-stat .n { font-weight: 800; font-size: 13px; color: #5c0f1e; }
+  .agent-stat .l { font-size: 9.5px; color: #888; }
+
+  .footer { text-align: center; font-size: 11px; color: #a8842f; margin-top: 18px; padding-top: 14px; border-top: 1px solid #f0dfa8; }
+  .footer .brand { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; color: #5c0f1e; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <div class="kicker">Katering Pekerja IKN</div>
+    <h1>AGROSANTRI</h1>
+    <p class="tagline">Dari Kebun Santri, Untuk Sesuap Berkah</p>
+    <div class="divider"></div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="beranda">Beranda</div>
+    <div class="tab" data-tab="admin">Anggota</div>
+    <div class="tab" data-tab="agent">Agent</div>
+  </div>
+
+  <!-- ===================== TAB 1: BERANDA ===================== -->
+  <div class="view active" id="view-beranda">
+
+    <div class="narrative">
+      <p><b>Sesuap Nasi, Sejuta Manfaat.</b> Selama ini, sebagian dari kita terbiasa membayar katering lebih mahal karena ada beberapa tangan yang ikut mengambil bagian sebelum makanan sampai ke piring kita. Agrosantri hadir dengan cara berbeda: tanpa oper-operan, tanpa markup tersembunyi — harga jujur, langsung dari kami untuk Anda.</p>
+      <p>Nama Agrosantri bukan sekadar nama. Sebagian sayuran di menu Anda ditanam sendiri oleh para santri di kebun Pondok Siddiq Zarkasyi. Setiap kali Anda makan, Anda menikmati hasil kerja keras dan keberkahan tangan-tangan santri. Lebih dari itu, setiap porsi yang Anda santap, sebagian nilainya kami alokasikan sebagai <b>donasi untuk Pondok Siddiq Zarkasyi</b>.</p>
+      <p class="quote">"Anda kenyang bekerja, sayurnya dari tangan santri, dan tanpa terasa Anda juga sedang bersedekah."</p>
+    </div>
+
+    <div class="benefits">
+      <div class="benefit"><div class="icon">💰</div><b>Untuk Anda</b>Harga lebih murah &amp; jujur</div>
+      <div class="benefit"><div class="icon">🏠</div><b>Untuk Keluarga</b>Sisa uang untuk rumah</div>
+      <div class="benefit"><div class="icon">🌱</div><b>Untuk Sesama</b>Sebagian jadi donasi pondok</div>
+    </div>
+
+    <div class="compare">
+      <div class="card old">
+        <div class="label">Katering Sekarang</div>
+        <div class="price">Rp20.000</div>
+        <div class="unit">per porsi (+ es)</div>
+      </div>
+      <div class="card new">
+        <div class="label">Agrosantri</div>
+        <div class="price">Rp16.500</div>
+        <div class="unit">per porsi (+ es)</div>
+      </div>
+    </div>
+
+    <div class="savings-box">
+      <div class="small">HEMAT PER ORANG SETIAP 14 HARI</div>
+      <div class="big">Rp98.000</div>
+      <div class="small">Sambil ikut bersedekah untuk Pondok Siddiq Zarkasyi</div>
+    </div>
+
+    <table>
+      <tr><th>Paket</th><th>Porsi</th><th>Total Bayar</th></tr>
+      <tr><td>5 Hari</td><td>10 porsi</td><td><b>Rp165.000</b></td></tr>
+      <tr><td>7 Hari</td><td>14 porsi</td><td><b>Rp231.000</b></td></tr>
+      <tr><td>10 Hari</td><td>20 porsi</td><td><b>Rp330.000</b></td></tr>
+      <tr><td>14 Hari</td><td>28 porsi</td><td><b>Rp462.000</b></td></tr>
+      <tr><td>14 Hari + 1 slop Troy</td><td>28 porsi</td><td><b>Rp782.000</b></td></tr>
+      <tr><td>14 Hari + 1 slop SK</td><td>28 porsi</td><td><b>Rp627.000</b></td></tr>
+      <tr><td>14 Hari + 1 slop MK</td><td>28 porsi</td><td><b>Rp612.000</b></td></tr>
+    </table>
+
+    <a class="cta-daftar" href="daftar.html">Daftar Sekarang &amp; Kirim via WhatsApp →</a>
+  </div>
+
+  <!-- ===================== TAB 2: ADMIN / ANGGOTA ===================== -->
+  <div class="view" id="view-admin">
+    <div class="summary-bar">
+      <div class="summary-box"><div class="num" id="sumAnggota">0</div><div class="lbl">Anggota</div></div>
+      <div class="summary-box"><div class="num" id="sumPorsi">0</div><div class="lbl">Sisa Porsi</div></div>
+      <div class="summary-box"><div class="num" id="sumSaldo">0</div><div class="lbl">Sisa Saldo</div></div>
+    </div>
+
+    <button class="toggle-form-btn" id="toggleAddMember">+ Tambah Anggota (rekap dari WhatsApp)</button>
+
+    <div class="section" id="addMemberSection" style="display:none;">
+      <h2>Tambah Anggota Baru</h2>
+      <label>Nama Lengkap *</label>
+      <input type="text" id="mNama" required>
+      <label>No. HP / WhatsApp *</label>
+      <input type="tel" id="mHp" required placeholder="08xxxxxxxxxx">
+      <label>Nama Perusahaan / PT</label>
+      <input type="text" id="mPerusahaan">
+      <label>Nama Mandor</label>
+      <input type="text" id="mMandor">
+      <label>Kontrak Kerja</label>
+      <select id="mKontrak">
+        <option value="">-- Pilih --</option>
+        <option value="Harian">Harian</option>
+        <option value="Borongan">Borongan</option>
+        <option value="Kontrak Bulanan">Kontrak Bulanan</option>
+        <option value="Tetap">Tetap</option>
+        <option value="Lainnya">Lainnya</option>
+      </select>
+      <label>Lokasi Mess / Barak</label>
+      <input type="text" id="mLokasi">
+      <label>Direkrut Oleh (Nama Agent)</label>
+      <input type="text" id="mDirekrutOleh" list="agentSuggestions">
+      <datalist id="agentSuggestions"></datalist>
+
+      <h2 style="margin-top:16px;">Paket Katering *</h2>
+      <div id="mPkgList"></div>
+
+      <div class="error" id="mErrMsg">Mohon lengkapi nama, HP, dan pilih satu paket.</div>
+      <button type="button" class="submit-btn" id="saveMemberBtn" style="margin-top:10px;">Simpan Anggota</button>
+    </div>
+
+    <input type="text" class="search-box" id="searchBox" placeholder="Cari nama anggota...">
+    <div id="memberListArea"></div>
+    <button class="reset-btn" id="resetBtn">Hapus Semua Data Anggota (Reset)</button>
+  </div>
+
+  <!-- ===================== TAB 3: AGENT REKRUTMEN ===================== -->
+  <div class="view" id="view-agent">
+
+    <div class="narrative" style="background:#fdf3e0; border-color:#e0b862;">
+      <p><b>Program Agent Rekrutmen Agrosantri.</b> Setiap Agent yang berhasil mengajak pekerja bergabung berhak atas bonus rekrut sekali bayar, bonus berulang selama anggotanya tetap aktif, dan bonus tingkatan jika berhasil membawa banyak anggota.</p>
+    </div>
+
+    <div class="section">
+      <h2>Struktur Bonus</h2>
+      <table>
+        <tr><th>Jenis Bonus</th><th>Nilai</th><th>Syarat</th></tr>
+        <tr><td>Bonus Rekrut</td><td><b>Rp15.000</b></td><td>Per anggota baru, setelah lunas bayar</td></tr>
+        <tr><td>Bonus Berulang</td><td><b>Rp6.000</b></td><td>Per anggota aktif, tiap siklus (14 hari)</td></tr>
+        <tr><td>Tingkat Bronze</td><td><b>+Rp25.000</b></td><td>5 anggota aktif</td></tr>
+        <tr><td>Tingkat Silver</td><td><b>+Rp75.000</b></td><td>10 anggota aktif + status "Koordinator Mess"</td></tr>
+        <tr><td>Tingkat Gold</td><td><b>+Rp150.000</b></td><td>15+ anggota aktif + makan gratis 3 hari</td></tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>Tambah Agent Baru</h2>
+      <label>Nama Agent</label>
+      <input type="text" id="agentNama" placeholder="Nama koordinator/agent">
+      <label>No. HP Agent</label>
+      <input type="tel" id="agentHp" placeholder="08xxxxxxxxxx">
+      <label>Jenis E-Wallet/Rekening Agent (untuk bayar komisi)</label>
+      <select id="agentEwalletJenis">
+        <option value="">-- Pilih --</option>
+        <option value="LinkAja">LinkAja</option>
+        <option value="GoPay">GoPay</option>
+        <option value="ShopeePay">ShopeePay</option>
+        <option value="SeaBank">SeaBank</option>
+        <option value="Krom Bank">Krom Bank</option>
+        <option value="BRI">BRI</option>
+        <option value="Mandiri">Mandiri</option>
+        <option value="BJB">BJB</option>
+        <option value="Lainnya">Lainnya</option>
+      </select>
+      <label>Nomor E-Wallet/Rekening Agent</label>
+      <input type="text" id="agentEwalletNomor" placeholder="Nomor tujuan pembayaran komisi">
+      <button type="button" class="submit-btn" id="addAgentBtn" style="margin-top:12px;">+ Tambah Agent</button>
+    </div>
+
+    <div class="section">
+      <h2>Daftar Agent &amp; Estimasi Komisi</h2>
+      <div id="agentListArea"></div>
+    </div>
+  </div>
+
+  <div class="footer"><span class="brand">AGROSANTRI</span> &middot; Dari Kebun Santri, Untuk Sesuap Berkah</div>
+</div>
+
+<script>
+  const HARGA_PER_PORSI = 16500;
+  const BONUS_REKRUT = 15000;
+  const BONUS_BERULANG = 6000;
+
+  const packages = [
+    { id: "p5",  nama: "5 Hari",  porsi: 10, harga: 165000 },
+    { id: "p7",  nama: "7 Hari",  porsi: 14, harga: 231000 },
+    { id: "p10", nama: "10 Hari", porsi: 20, harga: 330000 },
+    { id: "p14", nama: "14 Hari", porsi: 28, harga: 462000, bonusLaundry: true },
+    { id: "p14troy", nama: "14 Hari + Rokok Troy", porsi: 28, harga: 782000, extra: "1 slop Troy", bonusLaundry: true },
+    { id: "p14sk",   nama: "14 Hari + Rokok SK",   porsi: 28, harga: 627000, extra: "1 slop SK", bonusLaundry: true },
+    { id: "p14mk",   nama: "14 Hari + Rokok MK",   porsi: 28, harga: 612000, extra: "1 slop MK", bonusLaundry: true },
+  ];
+
+  const fmtRp = n => "Rp" + n.toLocaleString("id-ID");
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+  // ---------- STORAGE ----------
+  function loadMembers() { return JSON.parse(localStorage.getItem("agrosantri_members") || "[]"); }
+  function saveMembers(list) { localStorage.setItem("agrosantri_members", JSON.stringify(list)); }
+  function loadAgents() { return JSON.parse(localStorage.getItem("agrosantri_agents") || "[]"); }
+  function saveAgents(list) { localStorage.setItem("agrosantri_agents", JSON.stringify(list)); }
+
+  // ---------- TABS ----------
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      tab.classList.add("active");
+      document.getElementById("view-" + tab.dataset.tab).classList.add("active");
+      if (tab.dataset.tab === "admin") renderMembers();
+      if (tab.dataset.tab === "agent") renderAgents();
+    });
+  });
+
+  // ---------- PACKAGE PICKER (Tambah Anggota) ----------
+  const mPkgList = document.getElementById("mPkgList");
+  packages.forEach(pkg => {
+    const div = document.createElement("label");
+    div.className = "pkg-option";
+    div.innerHTML = `
+      <div class="pkg-left">
+        <input type="radio" name="mPaket" value="${pkg.id}">
+        <div>
+          <div class="pkg-name">${pkg.nama}</div>
+          <div class="pkg-sub">${pkg.porsi} porsi${pkg.extra ? " + " + pkg.extra : ""}</div>
+   
